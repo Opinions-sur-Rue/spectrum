@@ -5,7 +5,7 @@ rendus restent dans [RESUME_V2_PARITY.md](RESUME_V2_PARITY.md). Leurs mentions
 « restant », « non déployé » ou « pending » peuvent décrire une étape historique
 déjà terminée : elles ne constituent pas le backlog actuel.
 
-## Feedback du 1er décembre — icônes, nouvelle note, réactions (local, non déployé)
+## Feedback du 1er décembre — icônes, nouvelle note, réactions (déployé dans beta.41)
 
 - [x] Main levée : paume ouverte plutôt qu’un doigt (plus universel), et icône
   distincte « main baissée » (paume vers le bas) quand l’action est de la baisser.
@@ -446,7 +446,12 @@ moteurs puis en production (22 captures, axe sans violation, CPU/GPU/repli).
 
 ## État de publication
 
-- **Production : beta.40**, déployée le 24 novembre à 14:53 UTC, source `22862a2`,
+- **Production : beta.41**, déployée le 1er décembre à 15:39 UTC, source `8ff5a57`,
+  [CI 46675471750](https://github.com/Opinions-sur-Rue/spectrum/actions/runs/46675471750).
+  Recette publique verte sur desktop et viewport mobile, en FR/EN : nouvelle note,
+  icônes main/live et réactions centrées. Porte stricte de 100 secondes sans
+  activité, services voix inchangés. Retour arrière dans `RESUME_V2_PARITY.md`.
+- **Beta.40**, déployée le 24 novembre à 14:53 UTC, source `22862a2`,
   [CI 45416771368](https://github.com/Opinions-sur-Rue/spectrum/actions/runs/45416771368).
   « Claim » harmonisé en FR/EN ; les notes à modérer restent des notes. Recette
   publique verte pour le lobby, l’édition, la lecture intégrale et le journal dans

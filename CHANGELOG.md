@@ -2,6 +2,12 @@
 
 All notable changes to **Spectrum** are documented in this file.
 
+## [v2.0.0-beta.41] - 2026-12-01
+
+- Use distinct icons for raising and lowering a hand, and a broadcast icon for live platforms.
+- Move New note into the canvas toolbar. Show reactions rising from the center of the canvas.
+- Deployed at 15:39 UTC after CI `46675471750` and 100 seconds with zero activity. Public checks and the four desktop/mobile scenarios in French and English passed. LiveKit, PeerJS and TURN stayed up.
+
 ## [v2.0.0-beta.40] - 2026-11-24
 
 Deployed at 14:53 UTC after the strict 100-second zero-activity gate, with no connection exception. LiveKit, PeerJS and TURN stayed up.

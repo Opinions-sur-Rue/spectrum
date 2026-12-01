@@ -1,6 +1,21 @@
 # Resume: finish v1 → v2 parity
 
-## Current state — beta.40 in production, Claim naming consistent
+## Current state — beta.41 in production
+
+- Production **beta.41**, source `8ff5a5765de302b8815a7fdacf9e776e25c1548b`,
+  deployed **2026-12-01 15:39 UTC** after complete CI `46675471750` and the
+  strict 100-second zero-activity gate, with no exception.
+- Frontend `sha256:cee7a325a828d1ef742cfae47cdbebaf0b48e4100d6fd1c4172178fc09e387e8`;
+  backend `sha256:9e77bec9738f6179c4fa0a3095c1c9819c5a7886f24197233a64b55979490ae7`.
+  Assets `/opt/spectrum/stt/releases/beta41-8ff5a57`, same 38 verified files.
+  Rollback `/opt/spectrum/deploy-v2.0.0-beta.41-20261201T153927Z` retains beta.40.
+- Public `/`, `/v2/` and `/status` returned HTTP 200. Desktop/mobile checks in
+  French and English passed for New note, the hand and live icons, and centered
+  canvas reactions. Test rooms were closed; LiveKit, PeerJS and TURN stayed up.
+- Evidence: `/tmp/opencode/beta41-deploy.log`,
+  `/tmp/opencode/beta41-production-feedback.log`.
+
+## Previous accepted release — beta.40 (historical)
 
 - Production **beta.40**, source `22862a24f208e2824a404111c577d6c062a3a9e4`,
   deployed **2026-11-24 14:53 UTC** after complete CI `45416771368` and the
