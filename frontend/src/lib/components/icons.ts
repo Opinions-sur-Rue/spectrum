@@ -1,4 +1,4 @@
-// Official Iconoir SVGs, bundled locally. No CDN or runtime icon requests.
+// Official Iconoir SVGs plus two local hands, bundled locally. No CDN or runtime icon requests.
 import save from 'iconoir/icons/regular/floppy-disk.svg';
 import cancel from 'iconoir/icons/regular/xmark.svg';
 import eye from 'iconoir/icons/regular/eye.svg';
@@ -39,7 +39,11 @@ import journal from 'iconoir/icons/regular/journal-page.svg';
 import crown from 'iconoir/icons/regular/crown.svg';
 import timer from 'iconoir/icons/regular/timer.svg';
 import palette from 'iconoir/icons/regular/palette.svg';
-import hand from 'iconoir/icons/regular/open-select-hand-gesture.svg';
+import live from 'iconoir/icons/regular/antenna-signal.svg';
+import noteAdd from 'iconoir/icons/regular/page-plus.svg';
+// Iconoir has no open palm; these follow its 24px grid and 1.5 stroke.
+import handRaised from '$lib/assets/icons/hand-raised.svg';
+import handLowered from '$lib/assets/icons/hand-lowered.svg';
 import emoji from 'iconoir/icons/regular/emoji.svg';
 
 export const icons = {
@@ -83,7 +87,10 @@ export const icons = {
 	crown,
 	timer,
 	palette,
-	hand,
+	handRaised,
+	handLowered,
+	live,
+	noteAdd,
 	emoji
 };
 export type IconName = keyof typeof icons;

@@ -2558,9 +2558,9 @@ test('spectator hands synchronize across reloads, admin lowers them, and reactio
 		expect(
 			await page
 				.getByTestId('room-reactions')
-				.locator('.reaction-emoji')
+				.locator('.reaction-float')
 				.evaluate((el) => getComputedStyle(el).animationName)
-		).toMatch(/reaction-pop$/);
+		).toMatch(/reaction-rise$/);
 		expect(
 			await guest.getByTestId('hand-toggle').evaluate((el) => getComputedStyle(el).animationName)
 		).toBe('none');

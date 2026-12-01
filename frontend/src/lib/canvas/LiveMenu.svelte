@@ -28,7 +28,7 @@
 
 <details class="relative z-40" use:toolbarMenu>
 	<summary class="toolbar-summary" aria-label={m.v2_live()} title={m.v2_live()}
-		><Icon name="speaker" />{#if live?.status === 'connected'}<span
+		><Icon name="live" />{#if live?.status === 'connected'}<span
 				class="h-2 w-2 rounded-full bg-emerald-700"
 			></span>{/if}</summary
 	>

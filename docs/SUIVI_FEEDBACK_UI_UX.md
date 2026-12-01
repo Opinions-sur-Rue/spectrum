@@ -1,11 +1,24 @@
 # Suivi du feedback et des audits UI/UX
 
-Mis à jour le 24 novembre 2026. Synthèse de l’état courant ; les anciens comptes
+Mis à jour le 1er décembre 2026. Synthèse de l’état courant ; les anciens comptes
 rendus restent dans [RESUME_V2_PARITY.md](RESUME_V2_PARITY.md). Leurs mentions
 « restant », « non déployé » ou « pending » peuvent décrire une étape historique
 déjà terminée : elles ne constituent pas le backlog actuel.
 
-## Nouvelle passe UI/UX et demande GPU automatique
+## Feedback du 1er décembre — icônes, nouvelle note, réactions (local, non déployé)
+
+- [x] Main levée : paume ouverte plutôt qu’un doigt (plus universel), et icône
+  distincte « main baissée » (paume vers le bas) quand l’action est de la baisser.
+  Iconoir n’a pas de paume : deux SVG locaux dans sa grille 24 px / trait 1,5.
+- [x] « Nouvelle note » quitte la barre d’actions, où il côtoyait « Notes privées »,
+  pour la barre d’outils du canevas, en tête et en bouton principal. Icône de
+  page « + » distincte du zoom ; libellé masqué sous 640 px.
+- [x] Réactions : l’explosion de 12 particules plein écran est remplacée par un
+  emoji qui monte depuis le centre du canevas (et non de la fenêtre), avec le
+  pseudo ; léger balancement et décalages fixes si plusieurs réactions se suivent.
+  Mouvement réduit : simple fondu. Masquées en mode présentation, comme avant.
+- [x] Panneau live : icône antenne de diffusion « ((•)) » au lieu du haut-parleur.
+
 
 ### Backlog repris à la demande utilisateur — 20 novembre
 

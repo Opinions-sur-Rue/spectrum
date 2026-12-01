@@ -34,6 +34,7 @@
 	import { setTabRoom } from '$lib/canvas/tab-title';
 	import { clearRecentRoom, loadRecentRoom, saveRecentRoom } from '$lib/canvas/recent-room';
 	import SocialControls from '$lib/canvas/SocialControls.svelte';
+	import ReactionOverlay from '$lib/canvas/ReactionOverlay.svelte';
 	import AppMenu from '$lib/canvas/AppMenu.svelte';
 	import ShareDialog from '$lib/canvas/ShareDialog.svelte';
 	import LiveMenu from '$lib/canvas/LiveMenu.svelte';
@@ -549,17 +550,8 @@
 					><Icon name="headphones" />{m.ux_audio_unavailable()}</span
 				>{/if}
 			<div class="content-actions">
-				{#key room.roomId}<SocialControls {room} {ready} {reaction} {send} />{/key}
+				{#key room.roomId}<SocialControls {room} {ready} {send} />{/key}
 				<button
-					type="button"
-					class="btn btn-sm btn-outline"
-					data-testid="new-note"
-					aria-label={m.ux_new_note()}
-					disabled={!ready || room.role === 'spectator'}
-					title={room.role === 'spectator' ? m.ux_role_spectator_hint() : m.ux_new_note()}
-					onclick={addNote}
-					><Icon name="plus" /><span class="content-action-label">{m.ux_new_note()}</span></button
-				><button
 					type="button"
 					class="btn btn-sm"
 					class:btn-active={notesOpen}
@@ -690,7 +682,16 @@
 			</div>
 			{#if room}
 				<div class="canvas-tools" aria-label={m.ux_canvas_controls()}>
-					<IconButton
+					<button
+						type="button"
+						class="new-note-button"
+						data-testid="new-note"
+						aria-label={m.ux_new_note()}
+						disabled={!ready || room.role === 'spectator'}
+						title={room.role === 'spectator' ? m.ux_role_spectator_hint() : m.ux_new_note()}
+						onclick={addNote}
+						><Icon name="noteAdd" /><span class="new-note-label">{m.ux_new_note()}</span></button
+					><span class="tool-separator"></span><IconButton
 						icon="minus"
 						label={m.v2_zoom_out()}
 						disabled={camera.scale <= MIN_SCALE}
@@ -707,6 +708,10 @@
 					/>
 					{#if !presentation}<NoteNavigator {notes} select={selectPending} />{/if}
 				</div>
+				{#if !presentation}{#key room.roomId}<ReactionOverlay
+							roomId={room.roomId}
+							{reaction}
+						/>{/key}{/if}
 				<div class="canvas-status" role="status" data-testid="canvas-status">
 					<span
 						>{m.ux_canvas_counts({
@@ -994,6 +999,32 @@
 		background: var(--color-base-100);
 		box-shadow: 0 4px 16px #0001;
 	}
+	.new-note-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 30px;
+		padding: 0 10px 0 8px;
+		border: 1px solid var(--color-neutral);
+		border-radius: var(--v2-control-radius, 5px);
+		background: var(--color-neutral);
+		color: var(--color-neutral-content);
+		font-size: var(--v2-text-xs);
+		font-weight: 600;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.new-note-button:hover:not(:disabled) {
+		background: color-mix(in oklab, var(--color-neutral) 85%, var(--color-neutral-content));
+	}
+	.new-note-button:focus-visible {
+		outline: 2px solid var(--v2-control-focus, #3b82f6);
+		outline-offset: 2px;
+	}
+	.new-note-button:disabled {
+		opacity: var(--v2-control-disabled, 0.4);
+		cursor: default;
+	}
 	.zoom-value {
 		width: 42px;
 		text-align: center;
@@ -1090,6 +1121,13 @@
 		.canvas-tools {
 			left: 10px;
 			bottom: 10px;
+		}
+		.new-note-label {
+			display: none;
+		}
+		.new-note-button {
+			justify-content: center;
+			padding: 0 6px;
 		}
 		.canvas-status {
 			right: 10px;
