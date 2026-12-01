@@ -96,9 +96,12 @@ We recommend using Traefik as a web server/reverse proxy as it is pretty straigh
 Frontend development and builds now require **Node 24** (`cd frontend && nvm use`).
 The root/v1 route remains available; v2 is accessed through `/v2`. A separate
 `.github/workflows/release-v2-beta.yml` publishes a tested image pair, **not a
-deployment**. Existing `main` publishers and Utile auto-deployment remain active:
-use a beta branch/tag before merging changes into `main` if production must not
-change yet.
+deployment**. CI validates and publishes images only; deployment is manual.
+The legacy Utile deployment dispatch was removed from `main` (#637), so pushing
+to `main` no longer changes a running server.
+
+Manual deployment notes for the current host: [deploy/france/README.md](deploy/france/README.md).
+Runtime secrets stay on the host, never in this public repository.
 
 Before the first beta run:
 

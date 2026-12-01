@@ -757,7 +757,7 @@ Evidence, all against production:
   600): nginx config before, the compose file before, the peerjs compose and
   turnserver config, `docker ps`/`inspect` dumps, image list, and a restore
   README. Only environment variable *names* were recorded, never values.
-- Two residual resurrection paths, deliberately left for a separate decision:
+- Two residual resurrection paths remained at the time:
   the utile compose checkout still declares the two Spectrum services, and the
   committed `main` copy of `.github/workflows/publish-images-utile.yml` still
   dispatches `deploy-spectrum-*` to `SonnyAD/utile-compose`. The working copy of
@@ -768,6 +768,22 @@ Evidence, all against production:
   attempt for `spectrum.utile.space` on that machine will fail (the cert is valid
   until 2026-12-14). Removing the vhosts plus `certbot delete` would be the
   follow-up, not done here without separate approval.
+
+### Migration closeout — 2026-11-24
+
+- Both legacy redeployment paths were removed from `main`:
+  [Utile Compose #4](https://github.com/SonnyAD/utile-compose/pull/4) drops only
+  the two Spectrum services; [Spectrum #637](https://github.com/Opinions-sur-Rue/spectrum/pull/637)
+  drops only the legacy dispatch job and keeps image publishing. Verified both
+  default branches after merge; no deployment or DNS change was requested.
+- On `france`, the active Certbot timer and the Spectrum webroot lineage were
+  confirmed. A scoped renewal dry run succeeded for both public names, with
+  directory hooks disabled. The served certificate expires on 2027-02-08.
+  Failures in the shared renewal service concern an unrelated lineage.
+- Public `/`, `/v2/` and API `/status` returned HTTP 200. Frontend, backend,
+  LiveKit, TURN and PeerJS remained up on `france`. The operator confirmed that
+  the old `utile` server no longer exists, so no nginx or TLS cleanup is needed
+  there.
 
 ## Chat channels (Room / Stage / Admin) and masked moderation — deployed in beta.19
 

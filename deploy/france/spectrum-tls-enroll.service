@@ -1,0 +1,9 @@
+[Unit]
+Description=Enroll Spectrum TLS after DNS cutover
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/spectrum-enroll-tls
+UMask=0077

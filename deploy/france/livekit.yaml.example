@@ -1,0 +1,36 @@
+# Needs a reviewed image digest, fresh credentials, TLS and relay testing.
+# Compose exposes signalling only on host loopback; media ports are public.
+port: 7880
+bind_addresses: [0.0.0.0]
+keys:
+  REPLACE_WITH_FRESH_KEY: REPLACE_WITH_FRESH_SECRET
+rtc:
+  node_ip: 46.202.168.34
+  use_external_ip: false
+  tcp_port: 7881
+  udp_port: 7882
+  stun_servers:
+    - 46.202.168.34:3478
+turn:
+  enabled: true
+  domain: turn.spectrum.utile.space
+  udp_port: 3479
+  tls_port: 5349
+  external_tls: false
+  cert_file: /etc/livekit-turn-tls/fullchain.pem
+  key_file: /etc/livekit-turn-tls/privkey.pem
+  proxy_protocol: true
+  # Destination bridge gateway used by the loopback Docker published port.
+  # Re-evaluate this address if the spectrum_default network changes.
+  proxy_protocol_trusted_cidrs:
+    - 172.22.0.1/32
+  relay_range_start: 50000
+  relay_range_end: 50100
+room:
+  auto_create: false
+  empty_timeout: 60
+  departure_timeout: 25
+  max_participants: 57
+  enable_remote_unmute: false
+logging:
+  level: warn

@@ -1,0 +1,84 @@
+# Install as a NEW site; do not replace nginx.conf or existing sites.
+# TLS paths require a separately provisioned certificate for BOTH names.
+# Current host uses stream-turn.conf at main context and realip-stream.conf
+# inside http {}; all HTTP TLS sites listen on loopback 8443 with PROXY protocol.
+map $http_upgrade $spectrum_connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
+server {
+    listen 80;
+    server_name spectrum.utile.space api.spectrum.utile.space;
+    location /.well-known/acme-challenge/ { root /var/www/spectrum-acme; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 127.0.0.1:8443 ssl proxy_protocol;
+    server_name spectrum.utile.space;
+    ssl_certificate /etc/letsencrypt/live/spectrum.utile.space/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/spectrum.utile.space/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass http://127.0.0.1:2001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location /peerjs {
+        proxy_pass http://127.0.0.1:9000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $spectrum_connection_upgrade;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 3600s;
+    }
+    # Backend admission gate only. Never proxy public signalling to native 7880.
+    location /livekit/rtc {
+        proxy_pass http://127.0.0.1:3001/spectrum/voice/rtc;
+        access_log off; # SDK query strings contain bearer tokens.
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $spectrum_connection_upgrade;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+    }
+    location /livekit/ { return 404; }
+}
+
+server {
+    listen 127.0.0.1:8443 ssl proxy_protocol;
+    server_name api.spectrum.utile.space;
+    ssl_certificate /etc/letsencrypt/live/spectrum.utile.space/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/spectrum.utile.space/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location /spectrum/voice/ {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $spectrum_connection_upgrade;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $spectrum_connection_upgrade;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 3600s;
+    }
+}

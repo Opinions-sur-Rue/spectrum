@@ -1,0 +1,51 @@
+name: spectrum
+
+services:
+  frontend:
+    image: ${SPECTRUM_FRONTEND_IMAGE:?Select a digest-pinned frontend image}
+    ports:
+      - "127.0.0.1:2001:2000"
+    restart: unless-stopped
+
+  backend:
+    image: ${SPECTRUM_BACKEND_IMAGE:?Select a digest-pinned backend image}
+    env_file: ./runtime.env
+    environment:
+      API_PORT: "3000"
+      SPECTRUM_TRANSCRIPTION_ENABLED: "false"
+      SPECTRUM_VOICE_ENABLED: ${SPECTRUM_VOICE_ENABLED:-false}
+    ports:
+      - "127.0.0.1:3001:3000"
+    restart: unless-stopped
+
+  peerjs:
+    image: peerjs/peerjs-server@sha256:77194fb7803430832a39b84f1b1a7a413fe0e438ff39a7de3b2b62be0c184c02
+    command: peerjs --port 9000 --path /peerjs --proxied true
+    ports:
+      - "127.0.0.1:9000:9000"
+    restart: unless-stopped
+
+  turn:
+    image: instrumentisto/coturn@sha256:6c25f154177c9e9fccc3ba6f28455ad3b0a869f00be0562853a327b5f7b6069a
+    # Host networking avoids incorrect private relay addresses behind Docker NAT.
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+    restart: unless-stopped
+
+  livekit:
+    profiles: [voice-v2]
+    image: ${LIVEKIT_IMAGE:?Select a verified digest-pinned LiveKit image}
+    command: --config /etc/livekit.yaml
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "7881:7881/tcp"
+      - "7882:7882/udp"
+      - "3479:3479/udp"
+      - "127.0.0.1:5349:5349/tcp"
+      - "50000-50100:50000-50100/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+      - /etc/nginx/spectrum-tls:/etc/livekit-tls:ro
+      - /etc/nginx/spectrum-turn-tls:/etc/livekit-turn-tls:ro
+    restart: unless-stopped
